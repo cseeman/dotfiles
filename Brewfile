@@ -23,7 +23,6 @@ brew "gh"
 brew "gnupg"
 brew "pinentry-mac"
 brew "gitleaks"  # hooks/pre-push
-brew "lazygit"
 
 # Terminal
 brew "tmux"
