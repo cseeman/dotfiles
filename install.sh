@@ -31,7 +31,7 @@ LINKS="
 .gitconfig|$HOME/.gitconfig
 .gitignore_global|$HOME/.gitignore_global
 .gemrc|$HOME/.gemrc
-.tool-versions|$HOME/.tool-versions
+.config/mise/config.toml|$HOME/.config/mise/config.toml
 .default-gems|$HOME/.default-gems
 .config/tmux|$HOME/.config/tmux
 .config/nvim|$HOME/.config/nvim

@@ -1,0 +1,13 @@
+# Global mise config, linked to ~/.config/mise/config.toml by install.sh.
+# No pinned versions here. Outside a project you get the latest Ruby and the
+# current Node LTS; inside a project, its own .ruby-version, .nvmrc,
+# .node-version, .tool-versions or mise.toml decides.
+
+[tools]
+ruby = "latest"
+node = "lts"
+
+[settings]
+# mise ignores .ruby-version and .nvmrc unless told to read them. Most repos
+# pin with those files rather than .tool-versions.
+idiomatic_version_file_enable_tools = ["ruby", "node"]

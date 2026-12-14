@@ -79,9 +79,15 @@ claude-config repo. From this repo's side:
 - Install the Xcode Command Line Tools and Homebrew before `install.sh`. Without
   brew it skips the Brewfile, and the tmux and Neovim steps quietly do nothing.
 - Import the GPG signing key before the first commit. `.gitconfig` turns
-  signing on, so every commit fails without it.
+  signing on, so every commit fails without it. On a Mac without the key, set
+  `commit.gpgsign = false` in `~/.gitconfig.local`, which `.gitconfig` includes
+  last.
 - Clone to `~/Documents/Repos/dotfiles` exactly. The `cheat` alias expects it.
-- Run `install.sh --apps`, then `mise install` for the versions in `.tool-versions`.
+- Run `install.sh --apps`, then `mise install`. Nothing is pinned globally:
+  `.config/mise/config.toml` asks for the latest Ruby and the Node LTS, and
+  reads each repo's `.ruby-version` and `.nvmrc`. Run `mise install` in a repo
+  to get the versions it pins. A Mac set up before this change has a
+  `~/.tool-versions` link left over; delete it.
 - Make Homebrew bash the login shell, which the installer does not do:
   `echo /opt/homebrew/bin/bash | sudo tee -a /etc/shells && chsh -s /opt/homebrew/bin/bash`
 - Restore `~/.gitconfig.local`, `~/.pr-tools.local`, and
