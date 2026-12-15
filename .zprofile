@@ -5,6 +5,8 @@ export HOMEBREW_PREFIX="/opt/homebrew"
 export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
 export HOMEBREW_REPOSITORY="/opt/homebrew"
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+# IT-managed Homebrew (Workbrew) refuses to run unless its wrapper is first.
+if [[ -x /opt/workbrew/bin/brew ]]; then PATH="/opt/workbrew/bin:$PATH"; fi
 export PATH="$HOME/rubyonmac:$HOME/bin:$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
 # Mirrors .bash_profile: signing needs the tty, and gh's keyring stays the source of truth.

@@ -7,6 +7,8 @@ _DOTFILES_PROFILE_LOADED=1
 
 # Reset rather than prepend, so nested login shells (tmux) do not pile up duplicates.
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+# IT-managed Homebrew (Workbrew) refuses to run unless its wrapper is first.
+if [[ -x /opt/workbrew/bin/brew ]]; then PATH="/opt/workbrew/bin:$PATH"; fi
 export PATH="$HOME/rubyonmac:$HOME/bin:$HOME/.local/bin:$PATH"
 
 # Shims for non-interactive login shells (Cursor agents, scripts, `bash -lc`).
