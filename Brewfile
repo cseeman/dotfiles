@@ -34,22 +34,12 @@ brew "zellij"
 brew "tree"
 brew "coreutils"
 
-# Rails apps: databases, gem build deps, deploy tools
-brew "postgresql@15"
-brew "mysql"
-brew "mysql-client"
+# Gem build deps and the image tools Rails apps call
 brew "libpq"
-brew "redis"
 brew "libyaml"     # mise builds Ruby against it
 brew "imagemagick"
 brew "poppler"
-brew "plantuml"
-brew "rubyfmt"
-brew "flyctl"
-brew "cloudflared"
-brew "wireguard-tools"
 brew "pipx"
-brew "mas"         # Brewfile.apps installs App Store apps
 
 # Fonts used by the Alacritty configs
 cask "font-jetbrains-mono-nerd-font"

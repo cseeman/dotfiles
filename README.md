@@ -83,7 +83,8 @@ claude-config repo. From this repo's side:
   `commit.gpgsign = false` in `~/.gitconfig.local`, which `.gitconfig` includes
   last.
 - Clone to `~/Documents/Repos/dotfiles` exactly. The `cheat` alias expects it.
-- Run `install.sh --apps`, then `mise install`. Nothing is pinned globally:
+- Run `install.sh --apps`, adding `--personal` on a personal Mac, then
+  `mise install`. Nothing is pinned globally:
   `.config/mise/config.toml` asks for the latest Ruby and the Node LTS, and
   reads each repo's `.ruby-version` and `.nvmrc`. Run `mise install` in a repo
   to get the versions it pins. A Mac set up before this change has a
@@ -106,7 +107,10 @@ The installer, in order:
 
 1. Symlinks every config into `$HOME`, moving anything it replaces to `~/.dotfiles-backup/<timestamp>/`.
 2. Runs `brew bundle` from the Brewfile (skip with `--no-brew`). On a fresh
-   Mac, `--apps` also installs the desktop and App Store apps in `Brewfile.apps`.
+   Mac, `--apps` also installs the desktop apps in `Brewfile.apps`, and
+   `--personal` installs `Brewfile.personal`: databases, deploy tools and
+   tunnels, App Store apps, personal accounts, and apps an employer's IT
+   supplies. Leave `--personal` off a work Mac.
 3. Clones tpm and installs the tmux plugins.
 4. Clones the alacritty-theme collection.
 5. Sets the default tmux theme (equinox-dawn) and Alacritty font (Maple) if none is active.

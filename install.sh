@@ -22,6 +22,7 @@ readonly AGENT_BIN="$HOME/Library/Application Support/pr-rereview"
 DRY_RUN=0
 WITH_BREW=1
 WITH_APPS=0
+WITH_PERSONAL=0
 
 # repo path|target path. One line per link; directories link as a whole.
 LINKS="
@@ -47,11 +48,12 @@ bin|$HOME/bin
 
 usage() {
     cat <<USAGE
-Usage: ${0##*/} [--dry-run] [--no-brew] [--apps]
+Usage: ${0##*/} [--dry-run] [--no-brew] [--apps] [--personal]
 
   --dry-run   print what would change without touching anything
   --no-brew   skip 'brew bundle'
   --apps      also install the desktop apps in Brewfile.apps (fresh Mac)
+  --personal  also install Brewfile.personal (personal Mac only)
 USAGE
 }
 
@@ -118,6 +120,15 @@ install_apps() {
         return 0
     fi
     run brew bundle --file "$DOTFILES/Brewfile.apps" --no-upgrade
+}
+
+install_personal() {
+    printf '\nPersonal-Mac installs\n'
+    if ! command -v brew >/dev/null 2>&1; then
+        log "skip" "brew not found"
+        return 0
+    fi
+    run brew bundle --file "$DOTFILES/Brewfile.personal" --no-upgrade
 }
 
 install_tmux_plugins() {
@@ -218,6 +229,7 @@ main() {
             -n|--dry-run) DRY_RUN=1 ;;
             --no-brew)    WITH_BREW=0 ;;
             --apps)       WITH_APPS=1 ;;
+            --personal)   WITH_PERSONAL=1 ;;
             -h|--help)    usage; return 0 ;;
             *)            usage >&2; return 1 ;;
         esac
@@ -229,6 +241,7 @@ main() {
     link_all
     [[ $WITH_BREW == 1 ]] && install_brew
     [[ $WITH_APPS == 1 ]] && install_apps
+    [[ $WITH_PERSONAL == 1 ]] && install_personal
     install_tmux_plugins
     install_alacritty_themes
     select_theme
