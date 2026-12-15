@@ -119,6 +119,8 @@ one run win over the file. `PR_WAITING_USER` overrides the GitHub login.
 approved, or re-requested since you approved. Each shows what changed since your
 last review, most urgent first. `pr-rereview-notify` runs it on weekday mornings
 through the launch agent in `launchd/` and only notifies when something needs you.
+`install.sh` copies both scripts to `~/Library/Application Support/pr-rereview/`
+for the agent, so re-run it after changing either one.
 Pass an org, or set `PR_REREVIEW_ORG` in `~/.pr-tools.local`.
 
 ## my-prs

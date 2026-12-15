@@ -11,7 +11,7 @@ end run
 APPLESCRIPT
 }
 
-if ! output=$("$HOME/bin/pr-rereview" 2>&1); then
+if ! output=$("${BASH_SOURCE[0]%/*}/pr-rereview" 2>&1); then
   printf '%s\n' "$output" > "$report"
   notify "PR re-review check failed" "See $report"
   exit 1

@@ -17,6 +17,7 @@ readonly DEFAULT_FONT="maple"
 readonly FONT_POINTER="$HOME/.config/alacritty/font.toml"
 readonly ALACRITTY_THEMES="$HOME/.config/alacritty/themes"
 readonly LAUNCH_AGENT="com.christine.pr-rereview"
+readonly AGENT_BIN="$HOME/Library/Application Support/pr-rereview"
 
 DRY_RUN=0
 WITH_BREW=1
@@ -171,7 +172,18 @@ configure_repo() {
 
 install_launch_agent() {
     printf '\nLaunch agents\n'
-    local dst="$HOME/Library/LaunchAgents/$LAUNCH_AGENT.plist" rendered
+    local dst="$HOME/Library/LaunchAgents/$LAUNCH_AGENT.plist" rendered script
+    # launchd jobs cannot read ~/Documents without Full Disk Access, so the agent runs copies.
+    for script in pr-rereview pr-rereview-notify; do
+        if cmp -s "$DOTFILES/bin/$script" "$AGENT_BIN/$script"; then
+            log "ok" "$script"
+            continue
+        fi
+        log "install" "$AGENT_BIN/$script"
+        [[ $DRY_RUN == 0 ]] || continue
+        mkdir -p "$AGENT_BIN"
+        install -m 0755 "$DOTFILES/bin/$script" "$AGENT_BIN/$script"
+    done
     rendered=$(sed "s|__HOME__|$HOME|g" "$DOTFILES/launchd/$LAUNCH_AGENT.plist")
     if [[ -f $dst && $(cat "$dst") == "$rendered" ]]; then
         log "ok" "$LAUNCH_AGENT"
