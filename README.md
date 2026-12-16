@@ -16,7 +16,7 @@ Primarily for me (hi future Christine!), but if you're a Ruby dev who lives in t
 - Gruvbox theme, Rails plugins, FZF integration
 
 ### Tmux
-- `.config/tmux/` - Modular config with eleven themes and a switcher (see `THEMES.md`)
+- `.config/tmux/` - Modular config with twelve themes and a switcher (see `THEMES.md`)
 - Vim-style copy/paste that actually works with macOS
 - Pane borders with status indicators
 
@@ -28,6 +28,7 @@ Primarily for me (hi future Christine!), but if you're a Ruby dev who lives in t
 | `everforest` | dark | Nature-inspired, best readability for diffs |
 | `solstice` | dark | Tropical ocean at dusk |
 | `equinox` | dark | Woodsmoke and late harvest |
+| `frost` | dark | Polar night and glacier ice, built on Nord |
 | `original` | dark | The first saved theme, a Catppuccin variant |
 | `latte` | light | Catppuccin light variant |
 | `rosepine-dawn` | light | Warm cream, high contrast for reading AI output |
