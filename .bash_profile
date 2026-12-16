@@ -9,6 +9,8 @@ _DOTFILES_PROFILE_LOADED=1
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 # IT-managed Homebrew (Workbrew) refuses to run unless its wrapper is first.
 if [[ -x /opt/workbrew/bin/brew ]]; then PATH="/opt/workbrew/bin:$PATH"; fi
+# Docker Desktop without admin rights installs its CLI here, not /usr/local/bin.
+if [[ -d $HOME/.docker/bin ]]; then PATH="$PATH:$HOME/.docker/bin"; fi
 export PATH="$HOME/rubyonmac:$HOME/bin:$HOME/.local/bin:$PATH"
 
 # Shims for non-interactive login shells (Cursor agents, scripts, `bash -lc`).
