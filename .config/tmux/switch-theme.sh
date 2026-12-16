@@ -47,6 +47,10 @@ readonly CLAUDE_CONFIGS=("${CLAUDE_JSON:-$HOME/.claude.json}" "${CLAUDE_SETTINGS
 readonly LIGHT_ANSI7='66/5c/54'
 readonly LIGHT_ANSI8='50/49/45'
 
+# iTerm lifts any text color this close to the cell's background. Dark palettes
+# such as Nord ship ANSI 0 and 8 at under 2:1, which Claude Code uses for dim text.
+readonly ITERM_MIN_CONTRAST='0.3'
+
 # Parallel arrays: bash 3.2 ships on macOS and has no associative arrays.
 THEME_NAMES=()
 THEME_FILES=()
@@ -167,7 +171,7 @@ apply_alacritty() {
 # Prints an iTerm dynamic profile holding an alacritty-theme file's colors.
 # Keys the file lacks (cursor, selection) are left to the parent profile.
 iterm_profile() {
-    awk '
+    awk -v min_contrast="$ITERM_MIN_CONTRAST" '
     BEGIN {
         split("black red green yellow blue magenta cyan white", names, " ")
         for (i = 1; i <= 8; i++) {
@@ -198,6 +202,7 @@ iterm_profile() {
         print "  \"Name\": \"Theme\", \"Guid\": \"dotfiles-theme\", \"Tags\": [\"dotfiles\"],"
         print "  \"Dynamic Profile Parent Name\": \"Default\","
         printf "  \"Use Separate Colors for Light and Dark Mode\": false"
+        printf ",\n  \"Minimum Contrast\": %s", min_contrast
         for (i = 1; i <= n; i++) {
             if (!(order[i] in rgb)) continue
             h = rgb[order[i]]
