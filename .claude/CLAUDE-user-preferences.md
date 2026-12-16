@@ -29,6 +29,7 @@ Applies to code, docs, PRs, tickets, and messages.
 ## Commit Messages
 - The commit message is the WHY. Lead with intent and motivation, never a file-by-file recap.
 - Subject: imperative, capitalized, no trailing period, 50 chars max.
+- When a repo documents its own subject format (such as a ticket prefix and type), follow it there. The other rules here still apply.
 - Body is optional and rare. Add it only when the why needs a sentence of context the diff cannot show. Keep it to 1-3 lines wrapped at 72. Never a bullet list of what changed.
 - The diff already shows WHAT changed. Do not restate it. Concise over conversational; non-confrontational in tone.
 
