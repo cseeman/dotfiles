@@ -1,10 +1,17 @@
-# Minimal zsh, kept in step with .bashrc for the rare times zsh is the shell.
+# Login shell, and what every zellij pane runs. Aliases and fzf setup are
+# kept in step with .bashrc.
 
 [[ -o interactive ]] || return
 
 if command -v mise >/dev/null 2>&1; then
     eval "$(mise activate zsh)"
 fi
+
+FPATH="/opt/homebrew/share/zsh/site-functions:$FPATH"
+# Workbrew owns /opt/homebrew, which compaudit flags as insecure though only
+# that account can write there. -u trusts it instead of prompting every shell.
+autoload -Uz compinit && compinit -u
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
