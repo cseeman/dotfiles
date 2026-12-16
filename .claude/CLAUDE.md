@@ -3,15 +3,7 @@
 @~/.claude/CLAUDE-user-preferences.md
 
 ## Work Context
-Focus: Rails applications, including an event-sourced one
-
-## Communication
-Concise technical explanations, Rails best practices focus
-
-## PR Review Tone
-- Collaborative, non-confrontational
-- Frame issues as questions or suggestions
-- Use "we" language, not "you should"
+Rails applications, including an event-sourced one. Favor Rails conventions in explanations and suggestions.
 
 ## PR Review Workflow
 When asked to review a PR ("review this PR", "take a look at this"), use the `worktree-review` skill, which runs the `thoughtful-review` agent.
@@ -22,7 +14,8 @@ Review event: no blockers means APPROVE with inline comments; a blocker means CO
 
 ## Review Comment Voice
 Applies to all code review, inline comments, and review agents (e.g. thoughtful-review).
-- 1-3 sentences per finding: lead with the suggestion, at most one sentence of why, then stop.
+- Collaborative and non-confrontational. Use "we" language, not "you should".
+- 1-3 sentences per finding: lead with the suggestion, phrased as a suggestion or question, at most one sentence of why, then stop.
 - Add a reference or deeper explanation only when the dev cannot act without it, never "for completeness".
 - No rhetorical flourishes or metaphors about code ("earns its keep", "pulls its weight").
 - No hedging tails ("just flagging it") and no narrating alternatives considered.
