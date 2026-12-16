@@ -35,7 +35,7 @@ Primarily for me (hi future Christine!), but if you're a Ruby dev who lives in t
 | `solstice-dawn` | light | Sunrise on the beach |
 | `equinox-dawn` | light | Light through turning leaves |
 
-Switching a theme also sets the Starship palette, the Alacritty theme, glow's
+Switching a theme also sets the Starship palette, the Alacritty and iTerm colors, glow's
 style, and Neovim's background to match. Details in `.config/tmux/THEMES.md`.
 
 ### Alacritty

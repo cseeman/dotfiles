@@ -14,7 +14,8 @@
 # The theme's mode (light or dark) is also written to ~/.config/theme-mode for
 # tools that only need to know that much: Neovim reads it for 'background', and
 # glow's config is regenerated from glow.base.yml. Alacritty follows through a
-# pointer file that imports one of the alacritty-theme files.
+# pointer file that imports one of the alacritty-theme files, and iTerm gets the
+# same colors as a dynamic profile named Theme.
 
 set -euo pipefail
 
@@ -36,6 +37,7 @@ readonly ALACRITTY_THEMES="${ALACRITTY_THEMES:-$HOME/.config/alacritty/themes/th
 readonly ALACRITTY_POINTER="${ALACRITTY_POINTER:-$HOME/.config/alacritty/theme.toml}"
 readonly ALACRITTY_DARK_DEFAULT="carbonfox"
 readonly ALACRITTY_LIGHT_DEFAULT="dayfox"
+readonly ITERM_PROFILES="${ITERM_PROFILES:-$HOME/Library/Application Support/iTerm2/DynamicProfiles}"
 readonly CLAUDE_CONFIGS=("${CLAUDE_JSON:-$HOME/.claude.json}" "${CLAUDE_SETTINGS:-$HOME/.claude/settings.json}")
 
 # Muted greys for ANSI 7 and 8. Tools such as Claude Code use these for status
@@ -145,15 +147,81 @@ apply_glow() {
     sed "s/^style: .*/style: \"$1\"/" "$GLOW_BASE" > "$GLOW_YML"
 }
 
-apply_alacritty() {
+# Path of the alacritty-theme file for a theme, falling back to the mode's default.
+alacritty_file() {
     local idx=$1 mode=$2 name=${THEME_ALACRITTY[$1]}
-    [[ -d $ALACRITTY_THEMES ]] || return 0
+    [[ -d $ALACRITTY_THEMES ]] || return 1
     if [[ -z $name ]]; then
         [[ $mode == light ]] && name=$ALACRITTY_LIGHT_DEFAULT || name=$ALACRITTY_DARK_DEFAULT
     fi
-    local file="$ALACRITTY_THEMES/$name.toml"
-    [[ -f $file ]] || { warn "no alacritty theme '$name' in $ALACRITTY_THEMES; skipping"; return 0; }
+    [[ -f $ALACRITTY_THEMES/$name.toml ]] || { warn "no alacritty theme '$name' in $ALACRITTY_THEMES"; return 1; }
+    printf '%s' "$ALACRITTY_THEMES/$name.toml"
+}
+
+apply_alacritty() {
+    local file
+    file=$(alacritty_file "$1" "$2") || return 0
     ln -sfn "$file" "$ALACRITTY_POINTER"
+}
+
+# Prints an iTerm dynamic profile holding an alacritty-theme file's colors.
+# Keys the file lacks (cursor, selection) are left to the parent profile.
+iterm_profile() {
+    awk '
+    BEGIN {
+        split("black red green yellow blue magenta cyan white", names, " ")
+        for (i = 1; i <= 8; i++) {
+            key["normal." names[i]] = "Ansi " (i - 1) " Color"
+            key["bright." names[i]] = "Ansi " (i + 7) " Color"
+        }
+        key["primary.background"] = "Background Color"
+        key["primary.foreground"] = "Foreground Color"
+        key["cursor.cursor"] = "Cursor Color"
+        key["cursor.text"] = "Cursor Text Color"
+        key["selection.background"] = "Selection Color"
+        key["selection.text"] = "Selected Text Color"
+        n = split("Background Color,Foreground Color,Cursor Color,Cursor Text Color,Selection Color,Selected Text Color", order, ",")
+        for (i = 0; i < 16; i++) order[++n] = "Ansi " i " Color"
+    }
+    function hex(s,   i, v) {
+        v = 0; s = tolower(s)
+        for (i = 1; i <= length(s); i++) v = v * 16 + index("0123456789abcdef", substr(s, i, 1)) - 1
+        return v
+    }
+    /^\[/ { section = $0; gsub(/[][ ]/, "", section); sub(/^colors\./, "", section); next }
+    match($0, /(#|0x)[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]/) {
+        k = key[section "." $1]
+        if (k != "") rgb[k] = substr($0, RSTART + RLENGTH - 6, 6)
+    }
+    END {
+        print "{\"Profiles\": [{"
+        print "  \"Name\": \"Theme\", \"Guid\": \"dotfiles-theme\", \"Tags\": [\"dotfiles\"],"
+        print "  \"Dynamic Profile Parent Name\": \"Default\","
+        printf "  \"Use Separate Colors for Light and Dark Mode\": false"
+        for (i = 1; i <= n; i++) {
+            if (!(order[i] in rgb)) continue
+            h = rgb[order[i]]
+            printf ",\n  \"%s\": {\"Color Space\": \"sRGB\", \"Alpha Component\": 1, \"Red Component\": %.6f, \"Green Component\": %.6f, \"Blue Component\": %.6f}", \
+                order[i], hex(substr(h, 1, 2)) / 255, hex(substr(h, 3, 2)) / 255, hex(substr(h, 5, 2)) / 255
+        }
+        print "\n}]}"
+    }' "$1"
+}
+
+# iTerm reloads dynamic profiles on change, so sessions using Theme recolor at
+# once. The 00- prefix loads it before the profiles that name it as parent.
+apply_iterm() {
+    local file out="$ITERM_PROFILES/00-theme.json" tmp
+    [[ -d $ITERM_PROFILES ]] || return 0
+    file=$(alacritty_file "$1" "$2") || return 0
+    tmp=$(mktemp "$ITERM_PROFILES/../theme.json.XXXXXX")
+    chmod 644 "$tmp"
+    if ! iterm_profile "$file" > "$tmp"; then
+        rm -f "$tmp"
+        warn "could not build iTerm profile from $file"
+        return 0
+    fi
+    if cmp -s "$tmp" "$out"; then rm -f "$tmp"; else mv "$tmp" "$out"; fi
 }
 
 # Running Claude sessions rewrite these files too, so skip no-op writes, replace
@@ -266,6 +334,7 @@ cmd_switch() {
     apply_mode "${THEME_MODES[$idx]}"
     apply_glow "${THEME_MODES[$idx]}"
     apply_alacritty "$idx" "${THEME_MODES[$idx]}"
+    apply_iterm "$idx" "${THEME_MODES[$idx]}"
     apply_claude "${THEME_MODES[$idx]}"
     apply_ansi "${THEME_MODES[$idx]}"
 
@@ -278,7 +347,7 @@ cmd_switch() {
 
 usage() {
     cat <<USAGE
-$PROGRAM - switch the tmux theme, Starship palette, Alacritty and Claude Code themes, and light/dark mode together
+$PROGRAM - switch the tmux theme, Starship palette, Alacritty, iTerm and Claude Code themes, and light/dark mode together
 
 Usage:
   $PROGRAM <theme>        switch to a theme
