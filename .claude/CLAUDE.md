@@ -8,7 +8,7 @@ Rails applications, including an event-sourced one. Favor Rails conventions in e
 ## PR Review Workflow
 When asked to review a PR ("review this PR", "take a look at this"), use the `worktree-review` skill, which runs the `thoughtful-review` agent.
 
-Before posting any PR review or inline PR comment, use the `pr-review` skill (`~/.claude/skills/pr-review/SKILL.md`): payload skeletons, post-and-verify scripts, formatting rules, and gh failure-mode table.
+Before posting any PR review or inline PR comment, use the `pr-post` skill (`~/.claude/skills/pr-post/SKILL.md`): payload skeletons, post-and-verify scripts, formatting rules, and gh failure-mode table.
 
 Review event: no blockers means APPROVE with inline comments; a blocker means COMMENT with inline comments. Do not use REQUEST_CHANGES.
 
