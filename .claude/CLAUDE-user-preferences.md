@@ -39,6 +39,7 @@ A PR description is not a changelog of the diff. Keep it short and focused.
 - Business justification: 1-2 sentences on operational impact.
 - Do NOT enumerate everything that changed. The commits and diff carry the what.
 - Add technical notes only for context a reviewer cannot get from the diff: a non-obvious tradeoff, migration ordering, or a deliberately deferred follow-up.
+- A PR that touches `/api/beta` gets a "Breaking changes (beta API)" section: what stops working for a current integration and who is affected, or "None".
 - Link the ticket. Omit any section that has nothing to say. Keep evidence like benchmark numbers on the ticket.
 - In a stack, the first PR opens for a reader with no context: Background (a few short sentences on the project and the problem, ending on the consequence if nothing changes), How this fits (a numbered list with one line per PR, and what comes next), then a short This PR. If choices need checking, list them under "A few choices to check:" as a bold statement plus its reason. Later PRs can point back to the first.
 - Read a description through before posting: short sentences, no insider shorthand, and each sentence flows from the last.
