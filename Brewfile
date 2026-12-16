@@ -12,6 +12,9 @@ brew "ripgrep"
 brew "bat"       # fzf previews and a paging cat
 brew "eza"       # ls with git status and tree
 brew "zoxide"    # cd that learns
+brew "fzf-tab"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
 brew "mise"
 brew "jq"
 brew "shellcheck"  # make check
