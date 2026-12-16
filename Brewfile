@@ -23,6 +23,7 @@ brew "overmind"
 # Git
 brew "git"
 brew "gh"
+brew "git-delta"  # core.pager
 brew "gnupg"
 brew "pinentry-mac"
 brew "gitleaks"  # hooks/pre-push
